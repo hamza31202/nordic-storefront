@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "description": "Next.js e-commerce storefront demo for a fictional Swedish design brand \u2014 cart state, checkout validation, SSG product pages and API routes.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "nordic-storefront",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "version": "1.0.0",
+  "type": "module"
+}
