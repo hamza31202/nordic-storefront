@@ -1,7 +1,12 @@
 "use client";
 
 import { CartProvider } from "./CartProvider";
+import { WishlistProvider } from "./WishlistProvider";
 
 export default function CartProviderWrapper({ children }) {
-  return <CartProvider>{children}</CartProvider>;
+  return (
+    <CartProvider>
+      <WishlistProvider>{children}</WishlistProvider>
+    </CartProvider>
+  );
 }

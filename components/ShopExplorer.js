@@ -1,13 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { categories, filterProducts, products } from "@/lib/products";
 import ProductCard from "./ProductCard";
+import Reveal from "./Reveal";
 
-export default function ShopExplorer() {
-  const [category, setCategory] = useState("All");
+export default function ShopExplorer({ initialCategory = "All", heading = "Shop the collection" }) {
+  const validInitial = categories.includes(initialCategory) ? initialCategory : "All";
+  const [category, setCategory] = useState(validInitial);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
+
+  useEffect(() => setCategory(validInitial), [validInitial]);
 
   const visible = useMemo(
     () => filterProducts(products, { category, search, sort }),
@@ -23,7 +27,7 @@ export default function ShopExplorer() {
   return (
     <section aria-labelledby="shop-heading">
       <div className="shop-toolbar">
-        <h2 id="shop-heading">Shop the collection</h2>
+        <h2 id="shop-heading">{heading}</h2>
         <div className="controls">
           <label>
             Search
@@ -57,6 +61,20 @@ export default function ShopExplorer() {
         </div>
       </div>
 
+      <div className="category-chips" role="group" aria-label="Filter by category">
+        {categories.map((item) => (
+          <button
+            key={item}
+            type="button"
+            className={`chip${category === item ? " active" : ""}`}
+            aria-pressed={category === item}
+            onClick={() => setCategory(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
       <p className="results-count" aria-live="polite">
         {visible.length} {visible.length === 1 ? "product" : "products"}
         {category !== "All" ? ` in ${category}` : ""}
@@ -65,6 +83,7 @@ export default function ShopExplorer() {
 
       {visible.length === 0 ? (
         <div className="empty-state">
+          <p className="empty-icon" aria-hidden="true">⌕</p>
           <h3>Nothing matches that search</h3>
           <p>Try a different word or browse the full collection.</p>
           <button type="button" className="button" onClick={reset}>
@@ -73,8 +92,10 @@ export default function ShopExplorer() {
         </div>
       ) : (
         <div className="product-grid">
-          {visible.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+          {visible.map((product, index) => (
+            <Reveal key={product.slug} delay={(index % 4) * 70}>
+              <ProductCard product={product} />
+            </Reveal>
           ))}
         </div>
       )}

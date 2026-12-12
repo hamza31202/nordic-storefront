@@ -18,7 +18,7 @@ export default function CartView() {
       <div className="empty-state">
         <h2>Your cart is empty</h2>
         <p>Browse the collection and add something cosy.</p>
-        <Link className="button primary" href="/">
+        <Link className="button primary" href="/shop">
           Continue shopping
         </Link>
       </div>
@@ -130,7 +130,7 @@ export default function CartView() {
           Go to checkout
         </Link>
         <p className="hint center">
-          <Link href="/">Continue shopping</Link>
+          <Link href="/shop">Continue shopping</Link>
         </p>
       </div>
     </div>

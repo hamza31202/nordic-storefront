@@ -34,7 +34,7 @@ export default function CheckoutForm() {
           This is a demo checkout: no payment was taken and nothing will be shipped. A real store
           would email the receipt to {confirmation.email}.
         </p>
-        <Link className="button primary" href="/">
+        <Link className="button primary" href="/shop">
           Back to the shop
         </Link>
       </div>
@@ -46,7 +46,7 @@ export default function CheckoutForm() {
       <div className="empty-state">
         <h2>Your cart is empty</h2>
         <p>Add a product first, then come back to checkout.</p>
-        <Link className="button primary" href="/">
+        <Link className="button primary" href="/shop">
           Browse products
         </Link>
       </div>

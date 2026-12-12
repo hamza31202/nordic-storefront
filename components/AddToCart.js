@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./CartProvider";
+import WishlistButton from "./WishlistButton";
 
 export default function AddToCart({ slug, name }) {
   const { add } = useCart();
@@ -45,9 +46,12 @@ export default function AddToCart({ slug, name }) {
           </button>
         </span>
       </label>
-      <button type="button" className="button primary" onClick={handleAdd}>
-        Add to cart
-      </button>
+      <div className="add-actions">
+        <button type="button" className="button primary" onClick={handleAdd}>
+          Add to cart
+        </button>
+        <WishlistButton slug={slug} name={name} variant="button" />
+      </div>
       {added && (
         <p className="success" aria-live="polite">
           Added to cart. <Link href="/cart">View cart</Link> or{" "}

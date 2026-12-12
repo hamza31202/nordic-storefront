@@ -8,12 +8,34 @@ A polished **Next.js e-commerce storefront** for a fictional Swedish design and 
 
 ## Features
 
-- **Shop page** — hero, 12-product grid with ratings and badges, category filter, search, sorting (price, rating, name), live results count and an empty state with reset
-- **Product pages** (`/products/[slug]`) — statically generated with per-page SEO metadata/Open Graph, quantity selector, materials, dimensions, delivery and returns info, related products
-- **Cart** (`/cart`) — React Context + `useReducer` state, persisted to `localStorage`, quantity +/−, remove, subtotal, included-VAT portion, shipping (free over 999 SEK, otherwise 79 SEK) and promo code validation (`NORDIC10` = 10% off)
-- **Checkout** (`/checkout`) — client-side validation with inline errors and focus management, including Swedish postal codes (`123 45`), order summary, empty-cart state, and a confirmation screen with a generated order number that clears the cart
+A full multi-page storefront — every page has 6–8 rich sections (hero/page header, category
+showcase, featured products, brand story, benefits, testimonials, FAQ, newsletter, CTA):
+
+- **Home** (`/`) — hero with 3D depth art, shop-by-category cards, bestsellers, brand story with
+  stats, benefits, testimonials, gallery strip and newsletter signup with validation
+- **Shop** (`/shop`, supports `?category=Kitchen`) — full catalogue with search, category chips +
+  select, sorting, live results count, empty state, plus category/benefits/testimonials/FAQ/newsletter sections
+- **Product pages** (`/products/[slug]`) — statically generated with per-page SEO metadata/Open
+  Graph, breadcrumbs, quantity selector, wishlist button, materials/delivery/returns/care accordions,
+  sample reviews, related products, benefits, story, FAQ and newsletter sections
+- **Cart** (`/cart`) — React Context + `useReducer` state, persisted to `localStorage`, quantity
+  +/−, remove, subtotal, included-VAT portion, shipping (free over 999 kr, otherwise 79 kr), promo
+  validation (`NORDIC10` = 10% off), delivery/trust/recommended/FAQ/newsletter sections
+- **Checkout** (`/checkout`) — step indicator, client-side validation with inline errors and focus
+  management (including Swedish postal codes `123 45`), order summary, empty-cart state, confirmation
+  with generated order number, plus delivery/payment-trust/help/FAQ/newsletter sections
+- **About** (`/about`) — brand story, stats, values, craftsmanship steps, atelier/team, testimonials, FAQ and CTA
+- **Contact** (`/contact`) — validated contact form, atelier info, help cards, benefits, FAQ accordion, testimonials and newsletter
+- **Wishlist** (`/wishlist`) — heart toggle on every product, `localStorage` persistence, move-to-cart,
+  recommended products, categories, benefits, FAQ and newsletter sections
+- **Shared chrome** — announcement bar, sticky header with nav (Home/Shop/About/Contact), search,
+  wishlist and cart counts, accessible mobile hamburger menu, rich footer with shop/help/company
+  columns and newsletter
+- **Motion** — scroll-reveal animations (IntersectionObserver) and subtle 3D tilt + glare on product
+  cards, reduced-motion safe, content visible without JavaScript
 - **API route** — `GET /api/products` with category/search/sort query filtering
-- **Accessibility** — skip link, semantic landmarks, labelled controls, `aria-live` cart count and results, visible focus styles, reduced-motion support
+- **Accessibility** — skip link, semantic landmarks, labelled controls and forms with inline errors,
+  `aria-live` counts, visible focus styles, fully responsive with no horizontal overflow
 - **Zero image requests** — product visuals are generated inline SVG/CSS art
 
 ## Tech stack
@@ -57,7 +79,11 @@ Response: `{ "count": 3, "products": [ … ] }`
 ```text
 app/
   layout.js              Root layout, metadata, skip link, cart provider
-  page.js                Home / shop page
+  page.js                Home page (8 sections)
+  shop/                  Full catalogue page (?category= support)
+  about/                 Brand story, values, craft, atelier
+  contact/               Contact form, atelier info, FAQ
+  wishlist/              Saved products, move to cart
   globals.css            All styling (responsive, reduced-motion aware)
   loading.js             Loading state
   not-found.js           404 page
@@ -67,6 +93,12 @@ app/
   api/products/          JSON API route
 components/
   CartProvider.js        Context + useReducer cart, localStorage sync
+  WishlistProvider.js    Wishlist context, localStorage sync
+  sections.js            Reusable page sections (benefits, FAQ, testimonials…)
+  Reveal.js              Scroll-reveal animation wrapper
+  NewsletterForm.js      Validated newsletter signup
+  ContactForm.js         Validated contact form
+  WishlistView.js        Wishlist list with move-to-cart
   Header.js / Footer.js  Site chrome with live cart count
   ShopExplorer.js        Search, filter and sort controls
   ProductCard.js         Product card with add-to-cart feedback
@@ -79,14 +111,18 @@ lib/
   products.js            Catalogue data + filter/sort/format helpers
   cart.js                Pure cart reducer + totals/VAT/shipping/promo logic
   checkout.js            Form validation + order-number generation
+  wishlist.js            Pure wishlist toggle/sanitize helpers
+  forms.js               Newsletter + contact validation
+  content.js             Categories, testimonials, FAQs, reviews, gallery
 tests/
   cart.test.js           Cart math, reducer, promo and shipping tests
   products.test.js       Filtering, sorting, formatting, validation tests
+  storefront.test.js     Wishlist, forms and content-data tests
 ```
 
 ## What this demonstrates
 
-- **State management without libraries** — a pure, testable `useReducer` cart with Context, hydrated from and persisted to `localStorage` (with corrupt-storage guards)
+- **State management without libraries** — pure, testable `useReducer` cart and wishlist state with Context, hydrated from and persisted to `localStorage` (with corrupt-storage guards)
 - **Real e-commerce money logic** — VAT-inclusive pricing, promo discounts, free-shipping thresholds, all in pure functions shared by UI and tests
 - **Form validation UX** — inline errors, `aria-invalid`/`aria-describedby`, focus moved to the first invalid field, Swedish postal-code format
 - **SSG + SEO** — `generateStaticParams` product pages with per-page metadata, server/client component split
@@ -98,7 +134,7 @@ tests/
 - Real product photography with `next/image`
 - Server-side cart and payment provider integration (e.g. Stripe/Klarna) for a production version
 - Swedish/English language toggle
-- Wishlist and recently-viewed products
+- Recently-viewed products
 
 ## Author
 
