@@ -4,7 +4,7 @@ A polished **Next.js e-commerce storefront** for a fictional Swedish design and 
 
 > **Honest demo note:** Nordic Storefront is a portfolio project. The brand, products and reviews are fictional sample data, and checkout is a demo — no real orders, payments or shipments are processed.
 
-<!-- TODO: add live screenshots here after deployment -->
+**▶ Live demo:** [nordic-storefront.netlify.app](https://nordic-storefront.netlify.app) — try promo code `NORDIC10`
 
 ## Features
 
@@ -94,7 +94,7 @@ tests/
 
 ## Roadmap
 
-- Deploy a live demo and add screenshots to this README
+- Add screenshots to this README
 - Real product photography with `next/image`
 - Server-side cart and payment provider integration (e.g. Stripe/Klarna) for a production version
 - Swedish/English language toggle
