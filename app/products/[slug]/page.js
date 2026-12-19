@@ -12,6 +12,7 @@ import {
   StoryBand,
 } from "@/components/sections";
 import { formatSEK, getProductBySlug, products } from "@/lib/products";
+import { SITE_URL, buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -23,13 +24,21 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return { title: "Product not found" };
+  const url = `${SITE_URL}/products/${product.slug}`;
   return {
     title: product.name,
     description: `${product.description} ${formatSEK(product.price)} including VAT at Nordic Storefront.`,
+    alternates: { canonical: url },
     openGraph: {
       title: `${product.name} · Nordic Storefront`,
       description: product.description,
       type: "website",
+      url,
+    },
+    twitter: {
+      card: "summary",
+      title: `${product.name} · Nordic Storefront`,
+      description: product.description,
     },
   };
 }
@@ -44,8 +53,14 @@ export default async function ProductPage({ params }) {
     .slice(0, 3);
   const reviews = reviewsForProduct(product);
 
+  const jsonLd = [buildProductJsonLd(product), buildBreadcrumbJsonLd(product)];
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <nav aria-label="Breadcrumb">
         <p className="breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}

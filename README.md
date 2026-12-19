@@ -114,12 +114,12 @@ lib/
   wishlist.js            Pure wishlist toggle/sanitize helpers
   forms.js               Newsletter + contact validation
   content.js             Categories, testimonials, FAQs, reviews, gallery
-  site.js                SEO helpers: sitemap entries + robots rules
+  site.js                SEO helpers: sitemap, robots, Product/Breadcrumb JSON-LD
 tests/
   cart.test.js           Cart math, reducer, promo and shipping tests
   products.test.js       Filtering, sorting, formatting, validation tests
   storefront.test.js     Wishlist, forms and content-data tests
-  seo.test.js            Sitemap/robots coverage and exclusion tests
+  seo.test.js            Sitemap/robots + structured-data coverage tests
 ```
 
 ## What this demonstrates
@@ -127,7 +127,7 @@ tests/
 - **State management without libraries** — pure, testable `useReducer` cart and wishlist state with Context, hydrated from and persisted to `localStorage` (with corrupt-storage guards)
 - **Real e-commerce money logic** — VAT-inclusive pricing, promo discounts, free-shipping thresholds, all in pure functions shared by UI and tests
 - **Form validation UX** — inline errors, `aria-invalid`/`aria-describedby`, focus moved to the first invalid field, Swedish postal-code format
-- **SSG + SEO** — `generateStaticParams` product pages with per-page metadata, generated `/sitemap.xml` (static pages + every product) and `/robots.txt` (API and personal cart/checkout/wishlist pages excluded), server/client component split
+- **SSG + SEO** — `generateStaticParams` product pages with per-page metadata, generated `/sitemap.xml` (static pages + every product), `/robots.txt` (API and personal cart/checkout/wishlist pages excluded), canonical URLs, Twitter cards and schema.org Product + BreadcrumbList JSON-LD on every product page (SEK price incl. VAT, aggregate rating), server/client component split
 - **Accessibility and performance** — semantic HTML, live regions, keyboard-friendly controls, no external images or fonts
 
 ## Roadmap
