@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import AddToCart from "@/components/AddToCart";
 import ProductCard from "@/components/ProductCard";
 import ProductVisual from "@/components/ProductVisual";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import Reveal from "@/components/Reveal";
 import { reviewsForProduct } from "@/lib/content";
 import {
@@ -176,6 +177,7 @@ export default async function ProductPage({ params }) {
           </div>
         </section>
       )}
+      <RecentlyViewed currentSlug={product.slug} />
       <BenefitsSection />
       <StoryBand />
       <FaqSection limit={4} />

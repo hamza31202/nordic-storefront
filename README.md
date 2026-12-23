@@ -17,7 +17,8 @@ showcase, featured products, brand story, benefits, testimonials, FAQ, newslette
   select, sorting, live results count, empty state, plus category/benefits/testimonials/FAQ/newsletter sections
 - **Product pages** (`/products/[slug]`) — statically generated with per-page SEO metadata/Open
   Graph, breadcrumbs, quantity selector, wishlist button, materials/delivery/returns/care accordions,
-  sample reviews, related products, benefits, story, FAQ and newsletter sections
+  sample reviews, related products, a recently-viewed rail (localStorage history, most recent
+  first, clear-history control), benefits, story, FAQ and newsletter sections
 - **Cart** (`/cart`) — React Context + `useReducer` state, persisted to `localStorage`, quantity
   +/−, remove, subtotal, included-VAT portion, shipping (free over 999 kr, otherwise 79 kr), promo
   validation (`NORDIC10` = 10% off), delivery/trust/recommended/FAQ/newsletter sections
@@ -99,6 +100,7 @@ components/
   NewsletterForm.js      Validated newsletter signup
   ContactForm.js         Validated contact form
   WishlistView.js        Wishlist list with move-to-cart
+  RecentlyViewed.js      Records product views, shows history rail
   Header.js / Footer.js  Site chrome with live cart count
   ShopExplorer.js        Search, filter and sort controls
   ProductCard.js         Product card with add-to-cart feedback
@@ -112,6 +114,7 @@ lib/
   cart.js                Pure cart reducer + totals/VAT/shipping/promo logic
   checkout.js            Form validation + order-number generation
   wishlist.js            Pure wishlist toggle/sanitize helpers
+  recentlyViewed.js      Pure recently-viewed history helpers (cap, dedupe)
   forms.js               Newsletter + contact validation
   content.js             Categories, testimonials, FAQs, reviews, gallery
   site.js                SEO helpers: sitemap, robots, Product/Breadcrumb JSON-LD
@@ -120,6 +123,7 @@ tests/
   products.test.js       Filtering, sorting, formatting, validation tests
   storefront.test.js     Wishlist, forms and content-data tests
   seo.test.js            Sitemap/robots + structured-data coverage tests
+  recentlyViewed.test.js Recently-viewed history ordering/cap tests
 ```
 
 ## What this demonstrates
@@ -136,7 +140,6 @@ tests/
 - Real product photography with `next/image`
 - Server-side cart and payment provider integration (e.g. Stripe/Klarna) for a production version
 - Swedish/English language toggle
-- Recently-viewed products
 
 ## Author
 
