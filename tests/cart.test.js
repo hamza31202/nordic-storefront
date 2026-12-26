@@ -4,6 +4,7 @@ import {
   calculateTotals,
   cartReducer,
   getCartCount,
+  getFreeShippingProgress,
   initialCartState,
   isValidPromo,
   totalsForCart,
@@ -88,4 +89,39 @@ test("totalsForCart resolves catalogue prices", () => {
   assert.equal(totals.subtotal, 996);
   assert.equal(totals.shipping, 79);
   assert.equal(totals.total, 1075);
+});
+
+test("free-shipping progress: remaining, percent and unlocked state", () => {
+  assert.deepEqual(getFreeShippingProgress(0), {
+    threshold: 999,
+    remaining: 999,
+    percent: 0,
+    unlocked: false,
+  });
+  assert.deepEqual(getFreeShippingProgress(500), {
+    threshold: 999,
+    remaining: 499,
+    percent: 50,
+    unlocked: false,
+  });
+  assert.deepEqual(getFreeShippingProgress(999), {
+    threshold: 999,
+    remaining: 0,
+    percent: 100,
+    unlocked: true,
+  });
+  // Above the threshold the bar stays full instead of overflowing.
+  assert.deepEqual(getFreeShippingProgress(2500), {
+    threshold: 999,
+    remaining: 0,
+    percent: 100,
+    unlocked: true,
+  });
+});
+
+test("free-shipping progress: invalid input counts as an empty cart", () => {
+  for (const bad of [-50, Number.NaN, Number.POSITIVE_INFINITY, undefined, "500"]) {
+    assert.equal(getFreeShippingProgress(bad).percent, 0);
+    assert.equal(getFreeShippingProgress(bad).unlocked, false);
+  }
 });

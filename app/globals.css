@@ -350,6 +350,10 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .summary .total-row { border-top: 1px solid var(--line); padding-top: 0.7rem; font-size: 1.1rem; }
 .summary .total-row dt { color: var(--ink); font-weight: 800; }
 .summary .vat-row dt, .summary .vat-row dd { font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+.free-shipping-progress { margin-top: 1rem; display: grid; gap: 0.45rem; }
+.free-shipping-progress p { margin: 0; }
+.free-shipping-bar { height: 0.55rem; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.free-shipping-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 0.3s ease; }
 
 .checkout-form { display: grid; gap: 1rem; }
 .checkout-form h2 { margin: 0; }
