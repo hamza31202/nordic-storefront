@@ -79,7 +79,9 @@ Response: `{ "count": 3, "products": [ … ] }`
 
 ```text
 app/
-  layout.js              Root layout, metadata, skip link, cart provider
+  layout.js              Root layout, metadata (OG/Twitter/theme-color), skip link, cart provider
+  icon.svg               Brand SVG favicon
+  manifest.js            Generated /manifest.webmanifest (installable PWA metadata)
   page.js                Home page (8 sections)
   shop/                  Full catalogue page (?category= support)
   about/                 Brand story, values, craft, atelier
@@ -131,7 +133,7 @@ tests/
 - **State management without libraries** — pure, testable `useReducer` cart and wishlist state with Context, hydrated from and persisted to `localStorage` (with corrupt-storage guards)
 - **Real e-commerce money logic** — VAT-inclusive pricing, promo discounts, free-shipping thresholds, all in pure functions shared by UI and tests
 - **Form validation UX** — inline errors, `aria-invalid`/`aria-describedby`, focus moved to the first invalid field, Swedish postal-code format
-- **SSG + SEO** — `generateStaticParams` product pages with per-page metadata, generated `/sitemap.xml` (static pages + every product), `/robots.txt` (API and personal cart/checkout/wishlist pages excluded), canonical URLs, Twitter cards and schema.org Product + BreadcrumbList JSON-LD on every product page (SEK price incl. VAT, aggregate rating), server/client component split
+- **SSG + SEO** — `generateStaticParams` product pages with per-page metadata, generated `/sitemap.xml` (static pages + every product), `/robots.txt` (API and personal cart/checkout/wishlist pages excluded), canonical URLs, Open Graph/Twitter cards, SVG favicon + web app manifest with brand theme colour, and schema.org Product + BreadcrumbList JSON-LD on every product page (SEK price incl. VAT, aggregate rating), server/client component split
 - **Accessibility and performance** — semantic HTML, live regions, keyboard-friendly controls, no external images or fonts
 
 ## Roadmap

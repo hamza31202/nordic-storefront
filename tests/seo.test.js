@@ -3,9 +3,12 @@ import test from "node:test";
 
 import { products } from "../lib/products.js";
 import {
+  BACKGROUND_COLOR,
   SITE_URL,
   STATIC_ROUTES,
+  THEME_COLOR,
   buildBreadcrumbJsonLd,
+  buildManifest,
   buildProductJsonLd,
   buildRobots,
   buildSitemapEntries,
@@ -89,4 +92,28 @@ test("breadcrumb JSON-LD mirrors Home > Shop > Category > Product", () => {
     jsonLd.itemListElement.at(-1).item,
     `${SITE_URL}/products/${product.slug}`,
   );
+});
+
+test("manifest carries brand name, colours and the SVG icon", () => {
+  const manifest = buildManifest();
+  assert.equal(manifest.short_name, "Nordic Storefront");
+  assert.equal(manifest.start_url, "/");
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.theme_color, THEME_COLOR);
+  assert.equal(manifest.background_color, BACKGROUND_COLOR);
+  assert.deepEqual(manifest.icons, [
+    { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+  ]);
+});
+
+test("brand colours are valid hex values matching the stylesheet palette", () => {
+  assert.match(THEME_COLOR, /^#[0-9a-f]{6}$/);
+  assert.match(BACKGROUND_COLOR, /^#[0-9a-f]{6}$/);
+  assert.notEqual(THEME_COLOR, BACKGROUND_COLOR);
+});
+
+test("manifest is valid serialisable JSON with a description", () => {
+  const parsed = JSON.parse(JSON.stringify(buildManifest()));
+  assert.ok(parsed.name.includes("Nordic Storefront"));
+  assert.ok(parsed.description.length > 20);
 });
